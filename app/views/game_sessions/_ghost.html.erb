@@ -1,0 +1,17 @@
+<%# locals(game_session:) %>
+<div class="flex flex-col gap-y-8 items-center py-8 h-full">
+  <h2 id="title" class="text-white text-4xl">
+    <% if game_session.ghost_turn? %>
+      Your turn, Ghost
+    <% else %>
+      The Walker is plotting...
+    <% end %>
+  </h2>
+  <section class="flex justify-center items-center relative gap-x-8 h-full">
+    <% if game_session.ghost_turn? %>
+      <%= render partial: "ghosts/actions", locals: {game_session:, ghost: game_session.ghost} %>
+    <% end %>
+    <%= render partial: "game_sessions/board", locals: {game_session:, walker: game_session.walker, traps: game_session.traps} %>
+  </section>
+</div>
+<%= turbo_stream_from "ghost_#{game_session.ghost.id}" %>

@@ -1,0 +1,54 @@
+<%# locals(game_session:, walker:, traps:) %>
+<%= tag.div(
+  class: class_names(
+    "grid max-w-fit flex-3/4 gap-0 self-center relative board",
+    "grid-cols-#{game_session.board_size}",
+    "grid-rows-#{game_session.board_size}"
+  ),
+  data: {
+    controller: "board"
+  }
+) do %>
+  <% game_session.board_size.times.each do |y| %>
+    <% game_session.board_size.times.each do |x| %>
+      <%= tag.div(
+        class: "w-24 h-24 board__tile",
+        id: "tile-#{x}-#{y}",
+        data: { board_target: "tile" },
+      ) %>
+    <% end %>
+  <% end %>
+
+  <%= tag.div(
+    id: "walker",
+    class: "w-18 h-18 absolute board__walker",
+    style: "--walker-x: #{walker.start_point.x}; --walker-y: #{walker.start_point.y}",
+    data: {
+      controller: "walker",
+      walker_tile_value: walker.tile_id,
+    }
+  ) %>
+
+  <%= tag.div(
+    id: "light",
+    class: "w-18 h-18 absolute board__light",
+    style: "--light-x: #{game_session.board_size - 1}; --light-y: #{game_session.board_size - 1}",
+  ) %>
+
+  <% traps.each do |trap| %>
+    <%= tag.div(
+      id: "trap-#{trap.id}",
+      class: class_names(
+        "w-18 h-18 absolute board__trap",
+        "board__trap--#{trap.trap_type}"
+      ),
+      style: "--trap-x: #{trap.start_point.x}; --trap-y: #{trap.start_point.y};",
+      data: {
+        controller: "trap",
+        trap_tile_value: trap.tile_id,
+      }
+    ) %>
+  <% end %>
+  <div id="traps-marker"></div>
+<% end %>
+

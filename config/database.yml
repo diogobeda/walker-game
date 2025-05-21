@@ -20,8 +20,17 @@ default: &default
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
 development:
-  <<: *default
-  database: giz_development
+  primary:
+    <<: *default
+    database: giz_development
+  queue:
+    <<: *default
+    database: giz_development_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: giz_development_cable
+    migrations_paths: db/cable_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.

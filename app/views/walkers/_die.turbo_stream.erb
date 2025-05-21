@@ -1,0 +1,15 @@
+<% if trap.trap_type == "bomb" %>
+  <%= turbo_stream.update("title") do %>
+    Boom! You're dead.
+  <% end %>
+<% else %>
+  <%= turbo_stream.update("title") do %>
+    You've lost all faith. You're dead.
+  <% end %>
+<% end %>
+
+<%= turbo_stream.replace("score", method: "morph") do %>
+  <%= render partial: "walkers/score", locals: { walker: walker } %>
+<% end %>
+
+<%= turbo_stream.remove("walker-actions") %>

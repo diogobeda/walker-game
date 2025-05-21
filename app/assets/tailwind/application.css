@@ -1,1 +1,75 @@
 @import "tailwindcss";
+@source inline("grid-cols-6 grid-rows-6");
+
+.board__tile-selector-enabled .board__tile:hover:not(.board__tile--reserved) {
+  @apply border border-red-500;
+}
+
+.board__tile {
+  background-image: url("dungeon-tiles.png");
+  background-position: top -78px left -78px;
+  background-size: 600%;
+}
+
+.board__walker {
+  background-image: url("dino.png");
+  background-position: 0 0;
+  background-size: calc(576px * 3) calc(24px * 3);
+  transition: transform 0.8s ease-in-out;
+
+  --tile-size: 96px;
+  transform: translate3d(calc(var(--tile-size) * var(--walker-x, 0) + 12px), calc(var(--tile-size) * var(--walker-y, 0) + 12px), 0);
+}
+
+.board__walker--walking {
+  animation: walk 0.8s steps(6) infinite;
+}
+
+.board__light {
+  background-image: url("light.png");
+  background-position: 0 0;
+  background-size: calc(23px * 2) calc(43px * 2);
+  background-repeat: no-repeat;
+
+  --tile-size: 96px;
+  transform: translate3d(calc(var(--tile-size) * var(--light-x, 0) + 23px), calc(var(--tile-size) * var(--light-y, 0) + 12px), 0);
+}
+
+.board__trap--haunt {
+  background-image: url("ghost.gif");
+  background-position: 0 0;
+  background-size: 120px 80px;
+
+  --tile-size: 96px;
+  transform: translate3d(calc(var(--tile-size) * var(--trap-x, 0)), calc(var(--tile-size) * var(--trap-y, 0)), 0);
+}
+
+.board__trap--bomb {
+  background-image: url("bomb.png");
+  background-size: calc(96px * 3) calc(24px * 3);
+  background-position: 0 0;
+  animation: bomb 0.8s steps(4) infinite;
+
+  --tile-size: 96px;
+  transform: translate3d(calc(var(--tile-size) * var(--trap-x, 0) + 12px), calc(var(--tile-size) * var(--trap-y, 0) + 12px), 0);
+}
+
+@keyframes walk {
+  from {
+    background-position: calc(576px * 3) 0;
+  }
+
+  to {
+    background-position: calc(576px * 9) 0;
+  }
+}
+
+@keyframes bomb {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: calc(96px * 3) 0;
+  }
+}

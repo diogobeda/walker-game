@@ -1,0 +1,51 @@
+<%# locals(game_session:, ghost:) %>
+<%= form_with(
+  id: "ghost-actions",
+  class: "flex flex-col gap-y-4 absolute top-1/2 -left-1/3 transform -translate-y-1/2",
+  url: game_session_ghost_actions_path(game_session.signed_id),
+  method: :post,
+  data: {
+    turbo: true,
+    turbo_stream: true,
+    controller: "ghost-actions",
+    ghost_actions_board_outlet: ".board"
+  }
+) do %>
+  <%= hidden_field_tag :ghost_action, nil, data: { ghost_actions_target: "action" } %>
+  <%= hidden_field_tag :tile, nil, data: { ghost_actions_target: "tile" } %>
+
+  <div class="flex flex-col gap-y-3 min-w-32">
+    <button
+      type="button"
+      class="bg-white text-black px-4 py-2 rounded"
+      data-action="ghost-actions#haunt"
+      data-ghost-actions-target="hauntButton"
+    >
+      Haunt x <%= ghost.haunts_left %>
+    </button>
+    <button
+      type="button"
+      class="bg-red-400 text-white px-4 py-2 rounded hidden"
+      data-action="ghost-actions#cancelHaunt"
+      data-ghost-actions-target="cancelHauntButton"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="bg-white text-black px-4 py-2 rounded"
+      data-action="ghost-actions#placeBomb"
+      data-ghost-actions-target="placeBombButton"
+    >
+      Place Bomb x <%= ghost.traps_left %>
+    </button>
+    <button
+      type="button"
+      class="bg-red-400 text-white px-4 py-2 rounded hidden"
+      data-action="ghost-actions#cancelPlaceBomb"
+      data-ghost-actions-target="cancelPlaceBombButton"
+    >
+      Cancel
+    </button>
+  </div>
+<% end %>

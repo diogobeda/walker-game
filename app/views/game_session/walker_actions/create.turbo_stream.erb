@@ -1,0 +1,31 @@
+<% if params[:walker_action] == "walk" %>
+  <%= turbo_stream.replace("walker", method: "morph") do %>
+    <%= tag.div(
+      id: "walker",
+      class: "w-18 h-18 absolute board__walker",
+      data: {
+        controller: "walker",
+        walker_tile_value: @walker.tile_id,
+      }
+    ) %>
+  <% end %>
+<% elsif params[:walker_action] == "pray" %>
+  <%= turbo_stream.update("subtitle") do %>
+    <% if @traps_destroyed.any? %>
+      Your prayers have been answered! <%= @traps_destroyed.count %> haunts have been banished.
+    <% else %>
+      Your prayers were useless. No haunts were banished.
+    <% end %>
+  <% end %>
+<% elsif params[:walker_action] == "disarm_bomb" %>
+  <%= turbo_stream.update("subtitle") do %>
+    <% if @bombs_destroyed.any? %>
+      Your efforts have been successful! <%= @bombs_destroyed.count %> bombs have been disarmed.
+    <% else %>
+      Your efforts were in vain. No bombs were disarmed.
+    <% end %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.remove("walker-actions") %>
+<%= turbo_stream.update("title") { "The Ghost is scheming..." } %>

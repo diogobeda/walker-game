@@ -1,0 +1,18 @@
+<% if params[:ghost_action] == "haunt" || params[:ghost_action] == "place_bomb" %>
+  <%= turbo_stream.before("traps-marker") do %>
+    <%= tag.div(
+      id: "trap-#{@trap.id}",
+      class: class_names(
+        "w-18 h-18 absolute board__trap",
+        "board__trap--#{@trap.trap_type}"
+      ),
+      data: {
+        controller: "trap",
+        trap_tile_value: @trap.tile_id,
+      }
+    ) %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.remove("ghost-actions") %>
+<%= turbo_stream.update("title") { "The Walker is plotting..." } %>

@@ -1,0 +1,33 @@
+<% if @game_session.started? %>
+  <% if walker? %>
+    <%= render partial: "walker", locals: {game_session: @game_session} %>
+  <% elsif ghost? %>
+    <%= render partial: "ghost", locals: {game_session: @game_session} %>
+  <% end %>
+<% elsif @game_session.finished? %>
+  <section class="flex flex-col justify-center items-center h-full gap-y-8">
+    <h2 class="text-white text-4xl">Game Over</h2>
+    <p class="text-white text-2xl"><%= @game_session.winner.capitalize %> won!</p>
+    <%= form_with url: game_session_restart_path(@game_session.signed_id), method: :post do %>
+      <%= submit_tag "Restart", class: "mt-4 px-4 py-2 bg-white text-black rounded" %>
+    <% end %>
+  </section>
+<% else %>
+  <section class="flex flex-col justify-center items-center h-full gap-y-8">
+    <h2 class="text-white text-4xl">Waiting for players...</h2>
+    <p class="text-white text-2xl">Send this link to the other players:</p>
+
+    <div class="mt-2 w-64">
+      <div class="flex rounded-md bg-white outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-gray-600">
+        <input
+          type="text"
+          disabled
+          value="<%= game_session_url(@game_session.signed_id) %>"
+          class="block min-w-0 grow px-3 py-1.5 text-base text-gray-900 placeholder:text-gray-400 focus:outline-0 sm:text-sm/6"
+        >
+      </div>
+    </div>
+  </section>
+<% end %>
+
+<%= turbo_stream_from @game_session %>

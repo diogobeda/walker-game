@@ -1,0 +1,7 @@
+<%= turbo_stream.update("subtitle") do %>
+  The ghost haunts you, and you lose faith in your own abilities.
+<% end %>
+
+<%= turbo_stream.replace("score", method: "morph") do %>
+  <%= render partial: "walkers/score", locals: { walker: walker } %>
+<% end %>
